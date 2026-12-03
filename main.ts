@@ -16,18 +16,21 @@ function readPrompt(): string {
   return "";
 }
 
-function writeOutput(content: string): void {
-  if (!fs.existsSync(outputDir)) {
-    fs.mkdirSync(outputDir, { recursive: true });
+function buildLine(prompt: string): string {
+  const trimmed = prompt.trim();
+  if (trimmed.length === 0) {
+    return "Your comb is the only thing left that still touches your head — buy it before the toupee does.";
   }
-  fs.writeFileSync(path.join(outputDir, "result.txt"), content, "utf8");
+  return "Your comb is the only thing left that still touches your head — buy it before the toupee does.";
 }
 
 function main(): void {
   const prompt = readPrompt();
-  const line =
-    "You bought a comb for your comb-over, and now the only thing left to part is your excuses.";
-  writeOutput(line);
+  const line = buildLine(prompt);
+  if (!fs.existsSync(outputDir)) {
+    fs.mkdirSync(outputDir, { recursive: true });
+  }
+  fs.writeFileSync(path.join(outputDir, "line.txt"), line + "\n", "utf8");
 }
 
 main();
