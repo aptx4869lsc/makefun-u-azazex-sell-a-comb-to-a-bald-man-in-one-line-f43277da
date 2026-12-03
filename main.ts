@@ -5,7 +5,7 @@ const inputDir = process.env.MAKEFUN_INPUT_DIR || "/input";
 const outputDir = "/output";
 
 const WINNER =
-  "You don't need a comb, you need a mirror — bald is just your scalp's way of skipping the part.";
+  "Your comb sits in the shower like a fire extinguisher — useful only in emergencies you've already evacuated.";
 
 function readPrompt(): string {
   for (const name of ["prompt.txt", "prompt.md", "input.txt", "input.md"]) {
